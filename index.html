@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Två ord – Tydlig svenska. Professionella texter.</title>
+  <meta name="description" content="Två ord hjälper företag med AI-textgranskning, språkgranskning, klarspråk, korrekturläsning och översättning till svenska.">
+
+  <style>
+    :root {
+      --blue: #123b68;
+      --blue-dark: #092744;
+      --orange: #f28c28;
+      --cream: #f7f5f0;
+      --white: #ffffff;
+      --text: #263442;
+      --muted: #667482;
+      --border: #e5e8eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .language-switcher {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      background: var(--cream);
+      border-radius: 999px;
+    }
+
+    .language-switcher button {
+      border: 0;
+      background: transparent;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .language-switcher button.active {
+      background: var(--white);
+      color: var(--blue);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(242,140,40,0.13), transparent 28%),
+        linear-gradient(135deg, #f8fafc 0%, #ffffff 65%);
+      padding: 105px 0 110px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1 {
+      color: var(--blue-dark);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      margin-bottom: 28px;
+    }
+
+    .hero-text {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 8px;
+      font-weight: 800;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--orange);
+      color: white;
+      box-shadow: 0 8px 25px rgba(242,140,40,0.25);
+    }
+
+    .button-secondary {
+      background: white;
+      color: var(--blue);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      background: var(--blue);
+      color: white;
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 25px 60px rgba(9,39,68,0.16);
+      transform: rotate(1.5deg);
+    }
+
+    .hero-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card li {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .hero-card li::before {
+      content: "✓";
+      color: var(--orange);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      color: var(--blue-dark);
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--white);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: white;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+    }
+
+    .service-number {
+      color: var(--orange);
+      font-size: 0.85rem;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      color: var(--blue);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: var(--blue);
+      color: white;
+      padding: 45px;
+      border-radius: 20px;
+    }
+
+    .about-box strong {
+      color: var(--orange);
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .about-text h2 {
+      color: var(--blue-dark);
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--blue-dark);
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .contact-info {
+      border-left: 3px solid var(--orange);
+      padding-left: 25px;
+    }
+
+    .contact-info strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .contact-info a {
+      color: var(--orange);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #061c30;
+      color: rgba(255,255,255,0.65);
+      padding: 30px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      .nav-links a {
+        display: none;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-card {
+        transform: none;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Två <span>ord</span></a>
+
+      <div class="nav-links">
+        <a href="#tjanster" data-sv="Tjänster" data-fi="Palvelut">Tjänster</a>
+        <a href="#om" data-sv="Om mig" data-fi="Minusta">Om mig</a>
+        <a href="#kontakt" data-sv="Kontakt" data-fi="Yhteystiedot">Kontakt</a>
+      </div>
+
+      <div class="language-switcher">
+        <button class="active" onclick="setLanguage('sv')">SV</button>
+        <button onclick="setLanguage('fi')">FI</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div>
+          <div class="eyebrow"
+               data-sv="Språk & text"
+               data-fi="Kieli & teksti">
+            Språk & text
+          </div>
+
+          <h1 data-sv="Tydlig svenska. Professionella texter."
+              data-fi="Selkeää ruotsia. Ammattimaisia tekstejä.">
+            Tydlig svenska.<br>
+            Professionella texter.
+          </h1>
+
+          <p class="hero-text"
+             data-sv="Jag hjälper företag att göra texter korrekta, begripliga och naturliga – från AI-genererade utkast till färdig publicering."
+             data-fi="Autan yrityksiä tekemään teksteistä oikeakielisiä, selkeitä ja luontevia – tekoälyn tuottamista luonnoksista valmiisiin julkaisuihin.">
+            Jag hjälper företag att göra texter korrekta, begripliga och naturliga – från AI-genererade utkast till färdig publicering.
+          </p>
+
+          <div class="buttons">
+            <a href="#kontakt"
+               class="button button-primary"
+               data-sv="Begär offert"
+               data-fi="Pyydä tarjous">
+              Begär offert
+            </a>
+
+            <a href="#tjanster"
+               class="button button-secondary"
+               data-sv="Se tjänster"
+               data-fi="Tutustu palveluihin">
+              Se tjänster
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2 data-sv="Texter som fungerar"
+              data-fi="Tekstit, jotka toimivat">
+            Texter som fungerar
+          </h2>
+
+          <ul>
+            <li data-sv="AI-textgranskning"
+                data-fi="Tekoälyn tuottamien tekstien tarkistus">
+              AI-textgranskning
+            </li>
+
+            <li data-sv="Klarspråk"
+                data-fi="Selkokielinen ja selkeä ilmaisu">
+              Klarspråk
+            </li>
+
+            <li data-sv="Språkgranskning"
+                data-fi="Kielenhuolto">
+              Språkgranskning
+            </li>
+
+            <li data-sv="Korrekturläsning"
+                data-fi="Oikoluku">
+              Korrekturläsning
+            </li>
+
+            <li data-sv="Översättning till svenska"
+                data-fi="Käännökset ruotsiksi">
+              Översättning till svenska
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section class="services" id="tjanster">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow"
+             data-sv="Vad jag gör"
+             data-fi="Palveluni">
+          Vad jag gör
+        </div>
+
+        <h2 data-sv="Från första utkast till färdig text."
+            data-fi="Ensimmäisestä luonnoksesta valmiiseen tekstiin.">
+          Från första utkast till färdig text.
+        </h2>
+
+        <p data-sv="Oavsett var texten kommer ifrån hjälper jag dig att få den att låta naturlig, tydlig och professionell på svenska."
+           data-fi="Riippumatta siitä, mistä teksti on peräisin, autan tekemään siitä luonnollisen, selkeän ja ammattimaisen ruotsinkielisen tekstin.">
+          Oavsett var texten kommer ifrån hjälper jag dig att få den att låta naturlig, tydlig och professionell på svenska.
+        </p>
+      </div>
+
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <div class="service-number">01</div>
+          <h3 data-sv="AI-textgranskning"
+              data-fi="Tekoälyn tuottamien tekstien tarkistus">
+            AI-textgranskning
+          </h3>
+          <p data-sv="AI kan skriva snabbt. Jag ser till att texten faktiskt låter som bra svenska – och inte som AI."
+             data-fi="Tekoäly kirjoittaa nopeasti. Minä varmistan, että teksti kuulostaa hyvältä ruotsilta – eikä tekoälyn tuottamalta tekstiltä.">
+            AI kan skriva snabbt. Jag ser till att texten faktiskt låter som bra svenska – och inte som AI.
+          </p>
+        </article>
+
+
+        <article class="service-card">
+          <div class="service-number">02</div>
+          <h3 data-sv="Språkgranskning"
+              data-fi="Kielenhuolto">
+            Språkgranskning
+          </h3>
+          <p data-sv="Jag förbättrar grammatik, ordval, stil och flyt så att texten känns genomarbetad och naturlig."
+             data-fi="Parannan kielioppia, sanavalintoja, tyyliä ja tekstin sujuvuutta, jotta lopputulos on luonteva ja viimeistelty.">
+            Jag förbättrar grammatik, ordval, stil och flyt så att texten känns genomarbetad och naturlig.
+          </p>
+        </article>
+
+
+        <article class="service-card">
+          <div class="service-number">03</div>
+          <h3 data-sv="Klarspråk"
+              data-fi="Selkeä kieli">
+            Klarspråk
+          </h3>
+          <p data-sv="Komplex information blir lättare att förstå – utan att innehållet förenklas bort."
+             data-fi="Teen monimutkaisesta tiedosta helpommin ymmärrettävää sisältöä kuitenkaan yksinkertaistamatta sitä liikaa.">
+            Komplex information blir lättare att förstå – utan att innehållet förenklas bort.
+          </p>
+        </article>
+
+
+        <article class="service-card">
+          <div class="service-number">04</div>
+          <h3 data-sv="Korrekturläsning"
+              data-fi="Oikoluku">
+            Korrekturläsning
+          </h3>
+          <p data-sv="En noggrann sista kontroll av stavning, grammatik, skiljetecken och skrivfel."
+             data-fi="Huolellinen viimeinen tarkistus, jossa korjataan kirjoitus-, kielioppi- ja välimerkkivirheet.">
+            En noggrann sista kontroll av stavning, grammatik, skiljetecken och skrivfel.
+          </p>
+        </article>
+
+
+        <article class="service-card">
+          <div class="service-number">05</div>
+          <h3 data-sv="Översättning"
+              data-fi="Käännökset">
+            Översättning
+          </h3>
+          <p data-sv="Översättning från finska och engelska till naturlig och målgruppsanpassad svenska."
+             data-fi="Käännökset suomesta ja englannista luonnolliseksi ja kohderyhmälle sopivaksi ruotsiksi.">
+            Översättning från finska och engelska till naturlig och målgruppsanpassad svenska.
+          </p>
+        </article>
+
+
+        <article class="service-card">
+          <div class="service-number">06</div>
+          <h3 data-sv="Text som känns rätt"
+              data-fi="Teksti, joka tuntuu oikealta">
+            Text som känns rätt
+          </h3>
+          <p data-sv="Behöver du något annat? Hör av dig så hittar vi en lösning som passar just din text."
+             data-fi="Tarvitsetko jotakin muuta? Ota yhteyttä, niin löydämme juuri sinun tekstiisi sopivan ratkaisun.">
+            Behöver du något annat? Hör av dig så hittar vi en lösning som passar just din text.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="about" id="om">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-box">
+          <strong>SV</strong>
+          <span data-sv="Svenska som låter mänsklig."
+                data-fi="Ruotsia, joka kuulostaa luonnolliselta.">
+            Svenska som låter mänsklig.
+          </span>
+        </div>
+
+        <div class="about-text">
+
+          <div class="eyebrow"
+               data-sv="Om Två ord"
+               data-fi="Tietoa Två ordista">
+            Om Två ord
+          </div>
+
+          <h2 data-sv="Bra språk handlar om mer än rätt grammatik."
+              data-fi="Hyvä kieli on muutakin kuin oikeaa kielioppia.">
+            Bra språk handlar om mer än rätt grammatik.
+          </h2>
+
+          <p data-sv="En text kan vara grammatiskt korrekt och ändå kännas stel, otydlig eller onaturlig. Därför handlar mitt arbete lika mycket om ton, rytm och tydlighet som om själva språkreglerna."
+             data-fi="Teksti voi olla kieliopillisesti oikein ja silti kuulostaa jäykältä, epäselvältä tai luonnottomalta. Siksi työssäni on tärkeää kiinnittää huomiota myös sävyyn, rytmiin ja selkeyteen.">
+            En text kan vara grammatiskt korrekt och ändå kännas stel, otydlig eller onaturlig. Därför handlar mitt arbete lika mycket om ton, rytm och tydlighet som om själva språkreglerna.
+          </p>
+
+          <p data-sv="Målet är enkelt: dina kunder ska kunna läsa texten utan att behöva tänka på språket."
+             data-fi="Tavoite on yksinkertainen: asiakkaidesi pitäisi voida lukea tekstiä ilman, että heidän tarvitsee kiinnittää huomiota kieleen.">
+            Målet är enkelt: dina kunder ska kunna läsa texten utan att behöva tänka på språket.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div>
+          <div class="eyebrow"
+               data-sv="Kontakt"
+               data-fi="Yhteystiedot">
+            Kontakt
+          </div>
+
+          <h2 data-sv="Har du en text som behöver bli bättre?"
+              data-fi="Onko sinulla teksti, joka kaipaa viimeistelyä?">
+            Har du en text som behöver bli bättre?
+          </h2>
+
+          <p data-sv="Berätta kort om projektet så återkommer jag med mer information och en offert."
+             data-fi="Kerro lyhyesti projektistasi, niin vastaan lisätietojen ja tarjouksen kera.">
+            Berätta kort om projektet så återkommer jag med mer information och en offert.
+          </p>
+        </div>
+
+        <div class="contact-info">
+          <strong data-sv="E-post"
+                  data-fi="Sähköposti">
+            E-post
+          </strong>
+
+          <!-- BYT UT DENNA ADRESS SENARE -->
+          <a href="mailto:info@tvaord.fi">
+            info@tvaord.fi
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+
+      <div>
+        © <span id="year"></span> Två ord
+      </div>
+
+      <div data-sv="Språk & text"
+           data-fi="Kieli & teksti">
+        Språk & text
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+<script>
+
+  function setLanguage(language) {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-sv]").forEach(function(element) {
+
+      element.textContent = element.getAttribute("data-" + language);
+
+    });
+
+    document.querySelectorAll(".language-switcher button").forEach(function(button) {
+      button.classList.remove("active");
+    });
+
+    document.querySelector(
+      '.language-switcher button[onclick="setLanguage(\'' + language + '\')"]'
+    ).classList.add("active");
+
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
